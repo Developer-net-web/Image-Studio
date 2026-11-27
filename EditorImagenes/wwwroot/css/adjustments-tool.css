@@ -1,0 +1,198 @@
+﻿
+/* ============================================================
+   Image Studio
+   Adjustments Tool - Herramienta de ajustes
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Contenedor principal
+   ------------------------------------------------------------ */
+
+.adjustment-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* ------------------------------------------------------------
+   Grupos de controles
+   ------------------------------------------------------------ */
+
+.adjustment-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.adjustment-control-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+    .adjustment-control-header label {
+        color: var(--text-primary);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .adjustment-control-header output {
+        min-width: 48px;
+        padding: 4px 7px;
+        color: var(--text-secondary);
+        background: var(--surface-secondary);
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+    }
+
+/* ------------------------------------------------------------
+   Controles deslizantes
+   ------------------------------------------------------------ */
+
+.adjustment-slider {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 5px;
+    margin: 5px 0;
+    background: var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .adjustment-slider::-webkit-slider-thumb {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        background: var(--color-primary);
+        border: 2px solid var(--surface-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--color-primary);
+        cursor: grab;
+        transition: transform 0.15s ease;
+    }
+
+    .adjustment-slider::-moz-range-thumb {
+        width: 13px;
+        height: 13px;
+        background: var(--color-primary);
+        border: 2px solid var(--surface-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--color-primary);
+        cursor: grab;
+    }
+
+    .adjustment-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+    }
+
+    .adjustment-slider:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 5px;
+    }
+
+/* ------------------------------------------------------------
+   Acciones
+   ------------------------------------------------------------ */
+
+.adjustment-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+    .adjustment-actions button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 12px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+        .adjustment-actions button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+/* Restablecer */
+
+.adjustment-reset-button {
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+    border-color: var(--border-color) !important;
+}
+
+    .adjustment-reset-button:hover {
+        color: var(--color-primary);
+        border-color: var(--color-primary) !important;
+        background: var(--surface-hover);
+    }
+
+/* Cancelar */
+
+.adjustment-cancel-button {
+    color: var(--text-secondary);
+    background: transparent;
+    border-color: var(--border-color) !important;
+}
+
+    .adjustment-cancel-button:hover {
+        color: var(--text-primary);
+        background: var(--surface-secondary);
+    }
+
+/* Aplicar */
+
+.adjustment-apply-button {
+    color: #ffffff;
+    background: var(--color-primary);
+    border-color: var(--color-primary) !important;
+}
+
+    .adjustment-apply-button:hover {
+        background: var(--color-primary-dark);
+        border-color: var(--color-primary-dark) !important;
+    }
+
+/* ------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------ */
+
+[data-theme="dark"] .adjustment-control-header output {
+    background: var(--surface-secondary);
+}
+
+[data-theme="dark"] .adjustment-slider {
+    background: var(--border-color);
+}
+
+/* ------------------------------------------------------------
+   Accesibilidad
+   ------------------------------------------------------------ */
+
+.adjustment-actions button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adjustment-slider::-webkit-slider-thumb,
+    .adjustment-actions button {
+        transition: none;
+    }
+}

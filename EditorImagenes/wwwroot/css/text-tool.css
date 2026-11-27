@@ -1,0 +1,428 @@
+﻿
+/* ============================================================
+   IMAGE STUDIO - TEXT TOOL
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Contenedor
+   ------------------------------------------------------------ */
+
+.text-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+}
+
+/* ------------------------------------------------------------
+   Grupos de controles
+   ------------------------------------------------------------ */
+
+.text-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.text-control-label {
+    display: block;
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Campo de texto
+   ------------------------------------------------------------ */
+
+.text-input {
+    width: 100%;
+    min-height: 90px;
+    padding: 11px 12px;
+    resize: vertical;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .text-input:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(104, 33, 122, 0.10);
+    }
+
+    .text-input::placeholder {
+        color: var(--text-muted);
+    }
+
+/* ------------------------------------------------------------
+   Selector de tipografía
+   ------------------------------------------------------------ */
+
+.text-select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .text-select:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(104, 33, 122, 0.10);
+    }
+
+/* ------------------------------------------------------------
+   Controles deslizantes
+   ------------------------------------------------------------ */
+
+.text-control-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.text-range {
+    flex: 1;
+    width: 100%;
+    height: 5px;
+    margin: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.text-control-value {
+    min-width: 48px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   Selector de color
+   ------------------------------------------------------------ */
+
+.text-color-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.text-color-input {
+    width: 42px;
+    height: 36px;
+    padding: 3px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.text-color-wrapper span {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   Alineación
+   ------------------------------------------------------------ */
+
+.text-alignment {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.text-option-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .text-option-button:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .text-option-button.active {
+        border-color: var(--color-primary);
+        background: rgba(104, 33, 122, 0.09);
+        color: var(--color-primary);
+    }
+
+    .text-option-button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+/* ------------------------------------------------------------
+   Estilos de texto
+   ------------------------------------------------------------ */
+
+.text-style-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.text-checkbox-option {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .text-checkbox-option input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .text-checkbox-option span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 0 11px;
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-size: 0.78rem;
+        transition: all 0.2s ease;
+    }
+
+        .text-checkbox-option span svg {
+            width: 15px;
+            height: 15px;
+        }
+
+    .text-checkbox-option:hover span {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .text-checkbox-option input:checked + span {
+        border-color: var(--color-primary);
+        background: rgba(104, 33, 122, 0.09);
+        color: var(--color-primary);
+    }
+
+    .text-checkbox-option input:focus-visible + span {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+/* ------------------------------------------------------------
+   Acciones
+   ------------------------------------------------------------ */
+
+.text-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+.text-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: 7px;
+    background: var(--color-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+    .text-add-button:hover {
+        background: var(--color-primary-dark, #4f195e);
+        border-color: var(--color-primary-dark, #4f195e);
+    }
+
+    .text-add-button:active {
+        transform: scale(0.98);
+    }
+
+    .text-add-button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+/* ------------------------------------------------------------
+   Ayuda
+   ------------------------------------------------------------ */
+
+.text-help {
+    margin: -10px 0 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   TEXT TOOL - LIVE PREVIEW
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Capa superpuesta al Canvas
+   ------------------------------------------------------------ */
+
+.text-preview-layer {
+    position: fixed;
+    display: none;
+    z-index: 1000;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   Texto de previsualización
+   ------------------------------------------------------------ */
+
+.text-preview-element {
+    position: absolute;
+    display: inline-block;
+    width: max-content;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    line-height: 1.2;
+    outline: 1px dashed transparent;
+    outline-offset: 4px;
+    cursor: grab;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    transition: outline-color 0.15s ease;
+}
+
+    .text-preview-element:hover,
+    .text-preview-element:focus-visible {
+        outline-color: rgba(104, 33, 122, 0.75);
+    }
+
+    .text-preview-element.dragging {
+        cursor: grabbing;
+        outline-color: var(--color-primary);
+    }
+
+/* ------------------------------------------------------------
+   Botón cancelar
+   ------------------------------------------------------------ */
+
+.text-cancel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .text-cancel-button:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+/* ------------------------------------------------------------
+   Estado deshabilitado
+   ------------------------------------------------------------ */
+
+.text-add-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+    .text-add-button:disabled:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+    }
+
+/* ------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------ */
+
+[data-theme="dark"] .text-preview-element:hover,
+[data-theme="dark"] .text-preview-element:focus-visible {
+    outline-color: rgba(190, 140, 210, 0.9);
+}
+
+
+/* ------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------ */
+
+[data-theme="dark"] .text-option-button.active,
+[data-theme="dark"] .text-checkbox-option input:checked + span {
+    background: rgba(160, 91, 180, 0.16);
+}
+
+[data-theme="dark"] .text-input:focus,
+[data-theme="dark"] .text-select:focus {
+    box-shadow: 0 0 0 3px rgba(160, 91, 180, 0.15);
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 480px) {
+    .text-controls {
+        gap: 18px;
+    }
+
+    .text-style-options {
+        gap: 7px;
+    }
+
+    .text-checkbox-option span {
+        padding: 0 9px;
+    }
+}

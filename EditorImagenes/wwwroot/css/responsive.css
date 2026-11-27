@@ -1,0 +1,311 @@
+﻿
+/* ============================================================
+   Image Studio
+   Responsive - Adaptación a dispositivos
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Laptops y pantallas medianas
+   ------------------------------------------------------------ */
+
+@media (max-width: 1200px) {
+
+    .editor-sidebar {
+        width: 68px;
+        min-width: 68px;
+    }
+
+        .editor-sidebar .tool-label {
+            display: none;
+        }
+
+        .editor-sidebar .tool-button {
+            justify-content: center;
+            padding: 12px 8px;
+        }
+
+    .editor-inspector {
+        width: 280px;
+        min-width: 280px;
+    }
+}
+
+/* ------------------------------------------------------------
+   Tablets horizontales
+   ------------------------------------------------------------ */
+
+@media (max-width: 992px) {
+
+    .editor-layout {
+        grid-template-columns: 65px minmax(0, 1fr);
+    }
+
+    .editor-inspector {
+        position: fixed;
+        top: var(--header-height, 64px);
+        right: 0;
+        bottom: var(--footer-height, 40px);
+        z-index: 100;
+        width: 300px;
+        max-width: 85vw;
+        background: var(--surface-primary);
+        border-left: 1px solid var(--border-color);
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.12);
+        transform: translateX(100%);
+        transition: transform 0.25s ease;
+    }
+
+        .editor-inspector.open {
+            transform: translateX(0);
+        }
+
+    .editor-canvas-container {
+        min-width: 0;
+    }
+
+    .inspector-toggle {
+        display: flex;
+    }
+}
+
+/* ------------------------------------------------------------
+   Tablets verticales y móviles grandes
+   ------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+
+    .editor-header {
+        padding: 0 12px;
+    }
+
+        .editor-header .brand-name {
+            display: none;
+        }
+
+        .editor-header .header-actions {
+            gap: 6px;
+        }
+
+        .editor-header .header-button {
+            min-width: 36px;
+            padding: 8px;
+        }
+
+    .editor-layout {
+        grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .editor-sidebar {
+        width: 56px;
+        min-width: 56px;
+        padding: 8px 4px;
+    }
+
+        .editor-sidebar .tool-button {
+            min-height: 48px;
+            padding: 8px 4px;
+        }
+
+            .editor-sidebar .tool-button i,
+            .editor-sidebar .tool-button svg {
+                width: 20px;
+                height: 20px;
+            }
+
+    .editor-canvas-container {
+        padding: 12px;
+    }
+
+    .editor-footer {
+        padding: 0 10px;
+        gap: 10px;
+    }
+
+        .editor-footer .footer-details {
+            gap: 10px;
+        }
+
+        .editor-footer .footer-item {
+            font-size: 10px;
+        }
+}
+
+/* ------------------------------------------------------------
+   Móviles
+   ------------------------------------------------------------ */
+
+@media (max-width: 576px) {
+
+    .editor-header {
+        height: 56px;
+    }
+
+        .editor-header .header-actions {
+            gap: 3px;
+        }
+
+        .editor-header .header-button {
+            min-width: 32px;
+            min-height: 32px;
+            padding: 6px;
+        }
+
+            .editor-header .header-button span {
+                display: none;
+            }
+
+        .editor-header .brand-logo {
+            width: 30px;
+            height: 30px;
+        }
+
+    .editor-layout {
+        grid-template-columns: 50px minmax(0, 1fr);
+    }
+
+    .editor-sidebar {
+        width: 50px;
+        min-width: 50px;
+        gap: 5px;
+    }
+
+        .editor-sidebar .tool-button {
+            min-height: 44px;
+            border-radius: 6px;
+        }
+
+            .editor-sidebar .tool-button i,
+            .editor-sidebar .tool-button svg {
+                width: 18px;
+                height: 18px;
+            }
+
+    .editor-canvas-container {
+        padding: 8px;
+    }
+
+    .editor-inspector {
+        top: 56px;
+        width: min(320px, 88vw);
+    }
+
+    .editor-footer {
+        min-height: 36px;
+        padding: 0 8px;
+    }
+
+        .editor-footer .footer-item {
+            font-size: 9px;
+        }
+
+            .editor-footer .footer-item .footer-label {
+                display: none;
+            }
+
+    .filters-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .crop-ratio-options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ------------------------------------------------------------
+   Móviles pequeños
+   ------------------------------------------------------------ */
+
+@media (max-width: 380px) {
+
+    .editor-header .header-actions {
+        gap: 1px;
+    }
+
+    .editor-header .header-button {
+        min-width: 29px;
+        min-height: 29px;
+        padding: 5px;
+    }
+
+    .editor-layout {
+        grid-template-columns: 46px minmax(0, 1fr);
+    }
+
+    .editor-sidebar {
+        width: 46px;
+        min-width: 46px;
+    }
+
+        .editor-sidebar .tool-button {
+            min-height: 40px;
+        }
+
+    .editor-inspector {
+        width: 90vw;
+    }
+}
+
+/* ------------------------------------------------------------
+   Orientación horizontal en móviles
+   ------------------------------------------------------------ */
+
+@media (max-width: 768px) and (orientation: landscape) {
+
+    .editor-header {
+        height: 48px;
+    }
+
+    .editor-inspector {
+        top: 48px;
+    }
+
+    .editor-footer {
+        min-height: 32px;
+    }
+
+    .editor-canvas-container {
+        padding: 6px;
+    }
+}
+
+/* ------------------------------------------------------------
+   Pantallas táctiles
+   ------------------------------------------------------------ */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .editor-sidebar .tool-button {
+        min-height: 46px;
+    }
+
+    .crop-handle {
+        width: 16px;
+        height: 16px;
+    }
+
+    .transform-button,
+    .transform-rotation-button,
+    .transform-flip-button,
+    .adjustment-quick-button,
+    .filter-category,
+    .text-format-button,
+    .text-alignment-button {
+        min-height: 42px;
+    }
+}
+
+/* ------------------------------------------------------------
+   Accesibilidad: movimiento reducido
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

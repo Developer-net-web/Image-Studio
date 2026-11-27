@@ -1,0 +1,265 @@
+﻿
+/* ============================================================
+   Image Studio
+   Filters Tool - Herramienta de filtros
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Contenedor principal
+   ------------------------------------------------------------ */
+
+.filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.filter-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-control-label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Galería de filtros
+   ------------------------------------------------------------ */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* ------------------------------------------------------------
+   Opciones de filtros
+   ------------------------------------------------------------ */
+
+.filter-option {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 7px;
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+    .filter-option:hover {
+        border-color: var(--color-primary);
+    }
+
+    .filter-option.active {
+        background: var(--color-primary-light);
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 1px var(--color-primary);
+    }
+
+    .filter-option:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+/* ------------------------------------------------------------
+   Previsualización visual
+   ------------------------------------------------------------ */
+
+.filter-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface-hover);
+    border-radius: 5px;
+}
+
+    .filter-preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.25s ease;
+    }
+
+.filter-option:hover .filter-preview img {
+    transform: scale(1.05);
+}
+
+.filter-option.active .filter-preview {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+
+/* ------------------------------------------------------------
+   Apariencia visual de cada filtro
+   ------------------------------------------------------------ */
+
+.filter-preview-original {
+    background: linear-gradient(135deg, #8b9da9, #43566a);
+}
+
+.filter-preview-grayscale {
+    background: linear-gradient(135deg, #b0b0b0, #454545);
+    filter: grayscale(100%);
+}
+
+.filter-preview-sepia {
+    background: linear-gradient(135deg, #d6b58a, #75502f);
+    filter: sepia(70%);
+}
+
+.filter-preview-vintage {
+    background: linear-gradient(135deg, #b99a73, #655044);
+    filter: sepia(45%) contrast(90%);
+}
+
+.filter-preview-vivid {
+    background: linear-gradient(135deg, #ed7b38, #326f9b);
+    filter: saturate(160%);
+}
+
+.filter-preview-warm {
+    background: linear-gradient(135deg, #edb16e, #a94e2d);
+    filter: sepia(25%);
+}
+
+.filter-preview-cool {
+    background: linear-gradient(135deg, #6ba8cf, #354d80);
+    filter: saturate(90%);
+}
+
+.filter-preview-dramatic {
+    background: linear-gradient(135deg, #252525, #7b7b7b);
+    filter: contrast(140%);
+}
+
+.filter-preview-faded {
+    background: linear-gradient(135deg, #d8cbbd, #92969b);
+    filter: contrast(85%);
+}
+
+/* ------------------------------------------------------------
+   Nombre del filtro
+   ------------------------------------------------------------ */
+
+.filter-option-label {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-option.active .filter-option-label {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Acciones
+   ------------------------------------------------------------ */
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .filter-actions button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 36px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+        .filter-actions button i,
+        .filter-actions button svg {
+            width: 15px;
+            height: 15px;
+        }
+
+.filter-reset-button,
+.filter-cancel-button {
+    color: var(--text-primary);
+    background: var(--surface-secondary);
+}
+
+    .filter-reset-button:hover,
+    .filter-cancel-button:hover {
+        background: var(--surface-hover);
+        border-color: var(--color-primary);
+    }
+
+.filter-apply-button {
+    color: #ffffff;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+    .filter-apply-button:hover:not(:disabled) {
+        filter: brightness(0.92);
+    }
+
+/* ------------------------------------------------------------
+   Estados deshabilitados
+   ------------------------------------------------------------ */
+
+.filter-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------ */
+
+[data-theme="dark"] .filter-option.active {
+    background: rgba(104, 33, 122, 0.18);
+}
+
+[data-theme="dark"] .filter-preview {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ------------------------------------------------------------
+   Accesibilidad
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-option,
+    .filter-actions button {
+        transition: none;
+    }
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 380px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}

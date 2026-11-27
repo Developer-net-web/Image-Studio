@@ -1,0 +1,222 @@
+﻿
+/* ============================================================
+   Image Studio
+   Transform Tool - Herramienta de transformación
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Contenedor principal
+   ------------------------------------------------------------ */
+
+.transform-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* ------------------------------------------------------------
+   Grupos de controles
+   ------------------------------------------------------------ */
+
+.transform-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.transform-control-label {
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Acciones de transformación
+   ------------------------------------------------------------ */
+
+.transform-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.transform-action-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 76px;
+    padding: 12px 8px;
+    color: var(--text-secondary);
+    background: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+    .transform-action-button:hover {
+        color: var(--color-primary);
+        background: var(--surface-hover);
+        border-color: var(--color-primary);
+    }
+
+    .transform-action-button:active {
+        transform: scale(0.97);
+    }
+
+    .transform-action-button i,
+    .transform-action-button svg {
+        width: 21px;
+        height: 21px;
+    }
+
+/* ------------------------------------------------------------
+   Campos de dimensiones
+   ------------------------------------------------------------ */
+
+.transform-dimensions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.transform-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+    .transform-input-group label {
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .transform-input-group input {
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        padding: 8px 10px;
+        color: var(--text-primary);
+        background: var(--surface-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        font-size: 12px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .transform-input-group input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(104, 33, 122, 0.10);
+        }
+
+/* ------------------------------------------------------------
+   Mantener proporciones
+   ------------------------------------------------------------ */
+
+.transform-ratio-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+    .transform-ratio-option input {
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        accent-color: var(--color-primary);
+        cursor: pointer;
+    }
+
+    .transform-ratio-option span {
+        color: var(--text-secondary);
+        font-size: 12px;
+    }
+
+/* ------------------------------------------------------------
+   Aplicar dimensiones
+   ------------------------------------------------------------ */
+
+.transform-apply-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 3px;
+    padding: 9px 12px;
+    color: #ffffff;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+    .transform-apply-button:hover {
+        background: var(--color-primary-dark);
+        border-color: var(--color-primary-dark);
+    }
+
+    .transform-apply-button:active {
+        transform: scale(0.98);
+    }
+
+    .transform-apply-button i,
+    .transform-apply-button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+/* ------------------------------------------------------------
+   Tema oscuro
+   ------------------------------------------------------------ */
+
+[data-theme="dark"] .transform-input-group input {
+    background: var(--surface-secondary);
+}
+
+[data-theme="dark"] .transform-action-button {
+    background: var(--surface-secondary);
+}
+
+/* ------------------------------------------------------------
+   Accesibilidad
+   ------------------------------------------------------------ */
+
+.transform-action-button:focus-visible,
+.transform-apply-button:focus-visible,
+.transform-input-group input:focus-visible,
+.transform-ratio-option input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 400px) {
+    .transform-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .transform-action-button,
+    .transform-apply-button,
+    .transform-input-group input {
+        transition: none;
+    }
+}
