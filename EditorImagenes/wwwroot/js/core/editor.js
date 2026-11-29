@@ -44,6 +44,7 @@ const ImageStudio = (() => {
         btnZoomOut: "#btnZoomOut",
         btnFit: "#btnFit",
         btnInspectorOptions: "#btnInspectorOptions",
+        btnHelp: "#btnHelp",
         inspectorOptionsMenu: "#inspectorOptionsMenu",
         inspectorInformation: "#inspectorInformation",
         inspectorInformationTitle: "#inspectorInformationTitle",
@@ -394,6 +395,14 @@ const ImageStudio = (() => {
     };
 
     // ============================================================
+    // Ayuda
+    // ============================================================
+
+    const mostrarAyuda = () => {
+        window.open('http://localhost:5205/Home/ImageStudio', '_blank');        
+    };
+
+    // ============================================================
     // Exportación
     // ============================================================
 
@@ -616,8 +625,7 @@ const ImageStudio = (() => {
             element.setAttribute("aria-pressed", String(isActive));
         });
     };
-
-    const handleCropPanelClick = (event) => {
+        const handleCropPanelClick = (event) => {
         if (event.target.closest("#btnApplyCrop")) {
             handleApplyCrop();
             return;
@@ -1896,6 +1904,7 @@ const ImageStudio = (() => {
         on(selectors.btnZoomIn, "click", zoomIn);
         on(selectors.btnZoomOut, "click", zoomOut);
         on(selectors.btnFit, "click", fitCanvas);
+        on(selectors.btnHelp, "click", mostrarAyuda);
 
         document.querySelectorAll("[data-tool]").forEach((button) => {
             button.addEventListener("click", () => {

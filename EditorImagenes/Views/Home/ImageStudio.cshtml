@@ -1,0 +1,241 @@
+﻿
+<div class="accordion" id="accordionImageStudio">
+
+    <!-- 1. HTML5 CANVAS -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#canvasConcept"
+                    aria-expanded="true">
+                🖼️ ¿Qué es HTML5 Canvas?
+            </button>
+        </h2>
+
+        <div id="canvasConcept" class="accordion-collapse collapse show"
+             data-bs-parent="#accordionImageStudio">
+
+            <div class="accordion-body">
+
+                <p>
+                    <strong>Canvas</strong> es un elemento HTML que permite
+                    dibujar y manipular gráficos mediante JavaScript.
+                    A diferencia de otros elementos HTML, Canvas trabaja
+                    sobre una superficie de dibujo donde podemos representar
+                    imágenes, formas, texto, animaciones y efectos visuales.
+                </p>
+
+                <p>
+                    En nuestro proyecto <strong>Image Studio</strong>,
+                    Canvas será el área donde visualizaremos y aplicaremos
+                    las modificaciones a las imágenes.
+                </p>
+
+                <strong>¿Cómo funciona?</strong>
+
+                <ul>
+                    <li>Se define un elemento <code>&lt;canvas&gt;</code> en HTML.</li>
+                    <li>Se obtiene su contexto de dibujo mediante JavaScript.</li>
+                    <li>Se utilizan métodos para dibujar, modificar y representar contenido.</li>
+                </ul>
+
+                <strong>Ejemplo:</strong>
+
+                <pre><code class="language-html">&lt;canvas id="imageCanvas"&gt;&lt;/canvas&gt;</code></pre>
+
+                <pre><code class="language-javascript">const canvas = document.querySelector("#imageCanvas");
+const context = canvas.getContext("2d");
+
+context.fillStyle = "blue";
+context.fillRect(50, 50, 150, 100);</code></pre>
+
+                <p>
+                    <strong>¿Qué estamos haciendo?</strong>
+                </p>
+
+                <ul>
+                    <li>Obtenemos el elemento Canvas.</li>
+                    <li>Accedemos al contexto de dibujo 2D.</li>
+                    <li>Establecemos el color azul.</li>
+                    <li>Dibujamos un rectángulo en las coordenadas 50, 50.</li>
+                </ul>
+
+                <p>
+                    <strong>📌 Nota:</strong>
+                    Canvas no funciona como un conjunto de elementos
+                    independientes que podemos seleccionar después de dibujarlos.
+                    Su contenido se representa como una superficie de píxeles.
+                    Si necesitamos modificar un elemento dibujado, normalmente
+                    debemos volver a dibujarlo o administrar su estado por separado.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 2. EDITOR DE IMAGENES -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#editorConcept"
+                    aria-expanded="false">
+                🎨 ¿Cómo funciona un editor de imágenes?
+            </button>
+        </h2>
+
+        <div id="editorConcept" class="accordion-collapse collapse"
+             data-bs-parent="#accordionImageStudio">
+
+            <div class="accordion-body">
+
+                <p>
+                    Un editor de imágenes es una aplicación que permite
+                    cargar, visualizar, modificar y exportar imágenes
+                    mediante diferentes herramientas.
+                </p>
+
+                <p>
+                    En <strong>Image Studio</strong>, utilizaremos Canvas
+                    como superficie de dibujo y JavaScript para administrar
+                    las operaciones de edición.
+                </p>
+
+                <strong>Flujo general del editor:</strong>
+
+                <ol>
+                    <li>El usuario selecciona o arrastra una imagen.</li>
+                    <li>Se valida y carga el archivo.</li>
+                    <li>La imagen se representa sobre Canvas.</li>
+                    <li>El usuario selecciona una herramienta.</li>
+                    <li>Se realizan modificaciones sobre la imagen.</li>
+                    <li>Se aplican o cancelan los cambios.</li>
+                    <li>Se exporta el resultado final.</li>
+                </ol>
+
+                <strong>Algunas herramientas que implementaremos:</strong>
+
+                <ul>
+                    <li><strong>Recorte:</strong> seleccionar una región de la imagen.</li>
+                    <li><strong>Transformación:</strong> rotar, voltear y redimensionar.</li>
+                    <li><strong>Ajustes:</strong> modificar brillo, contraste y otros valores.</li>
+                    <li><strong>Filtros:</strong> aplicar efectos visuales.</li>
+                    <li><strong>Texto:</strong> agregar y personalizar texto.</li>
+                    <li><strong>Historial:</strong> deshacer y rehacer modificaciones.</li>
+                    <li><strong>Exportación:</strong> guardar la imagen modificada.</li>
+                </ul>
+
+                <p>
+                    <strong>💡 Tip:</strong>
+                    Un editor de imágenes no necesita modificar
+                    directamente el archivo original. Podemos trabajar
+                    sobre una representación de la imagen en Canvas y
+                    generar un nuevo archivo cuando el usuario decide exportar.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3. ARCHIVOS JAVASCRIPT -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#jsFilesConcept"
+                    aria-expanded="false">
+                ⚙️ ¿Cómo organizamos los archivos JavaScript?
+            </button>
+        </h2>
+
+        <div id="jsFilesConcept" class="accordion-collapse collapse"
+             data-bs-parent="#accordionImageStudio">
+
+            <div class="accordion-body">
+
+                <p>
+                    Para evitar concentrar toda la lógica del editor
+                    en un único archivo JavaScript, organizaremos
+                    el proyecto separando responsabilidades.
+                </p>
+
+                <p>
+                    Cada archivo tendrá una función específica,
+                    facilitando el mantenimiento, la reutilización
+                    y la incorporación de nuevas herramientas.
+                </p>
+
+                <strong>Organización principal:</strong>
+
+                <pre><code class="language-text">js/
+├── core/
+│   ├── editor.js
+│   ├── canvas-manager.js
+│   ├── image-manager.js
+│   ├── history-manager.js
+│   └── export-service.js
+│
+├── tools/
+│   ├── crop-tool.js
+│   ├── transform-tool.js
+│   ├── adjustments-tool.js
+│   ├── filters-tool.js
+│   └── text-tool.js
+│
+└── theme-manager.js</code></pre>
+
+                <strong>Responsabilidad de cada archivo:</strong>
+
+                <ul>
+                    <li>
+                        <code>editor.js</code>:
+                        coordina la aplicación, eventos, herramientas
+                        y actualización de la interfaz.
+                    </li>
+
+                    <li>
+                        <code>canvas-manager.js</code>:
+                        administra el Canvas, dibujo, zoom y área de trabajo.
+                    </li>
+
+                    <li>
+                        <code>image-manager.js</code>:
+                        gestiona la carga, validación y lectura de imágenes.
+                    </li>
+
+                    <li>
+                        <code>history-manager.js</code>:
+                        administra los estados anteriores y posteriores
+                        de la edición.
+                    </li>
+
+                    <li>
+                        <code>export-service.js</code>:
+                        genera los archivos de imagen para su descarga.
+                    </li>
+
+                    <li>
+                        <code>tools/</code>:
+                        contiene la lógica independiente de cada herramienta.
+                    </li>
+
+                    <li>
+                        <code>theme-manager.js</code>:
+                        administra los temas visuales del editor.
+                    </li>
+                </ul>
+
+                <p>
+                    <strong>📌 Nota:</strong>
+                    El objetivo de esta organización es separar responsabilidades.
+                    El editor coordina las funcionalidades, mientras que cada
+                    módulo se encarga de una tarea específica.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+</div>

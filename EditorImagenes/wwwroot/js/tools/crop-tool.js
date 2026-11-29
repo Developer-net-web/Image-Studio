@@ -283,12 +283,8 @@ const CropTool = (() => {
     const apply = () => {
         if (!enabled || !selection || !canvas || !context) return false;
 
-        if (
-            selection.width < MIN_SIZE ||
-            selection.height < MIN_SIZE
-        ) {
-            return false;
-        }
+        if (selection.width < MIN_SIZE || selection.height < MIN_SIZE) 
+            return false;        
 
         const x = Math.round(selection.x);
         const y = Math.round(selection.y);

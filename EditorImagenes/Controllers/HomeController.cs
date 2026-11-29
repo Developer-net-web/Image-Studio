@@ -18,6 +18,11 @@ namespace EditorImagenes.Controllers
             return View();
         }
 
+        public IActionResult ImageStudio()
+        {
+            return View();
+        }
+
         public IActionResult Privacy()
         {
             return View();
